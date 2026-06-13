@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro RNG Game</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: #e2e2e2;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .game-container {
+            background-color: #16213e;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 2px solid #0f3460;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 80px;
+            text-align: center;
+            border: none;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #ff6b81; }
+        #message { margin-top: 20px; font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>RNG Guessing Game</h1>
+    <p>I am thinking of a number between 1 and 100.</p>
+    
+    <input type="number" id="guessInput" min="1" max="100" placeholder="0">
+    <button onclick="checkGuess()">Guess</button>
+
+    <div id="message">Enter a number to start!</div>
+</div>
+
+<script>
+    // Generate secret number on load
+    const secret_number = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    function checkGuess() {
+        const input = document.getElementById("guessInput");
+        const message = document.getElementById("message");
+        const user_guess = parseInt(input.value);
+
+        if (isNaN(user_guess) || user_guess < 1 || user_guess > 100) {
+            message.innerText = "Please enter a valid number between 1 and 100.";
+            message.style.color = "#ffdd57";
+            return;
+        }
+
+        attempts++;
+
+        if (user_guess === secret_number) {
+            message.innerText = `🎉 Correct! You found it in ${attempts} tries.`;
+            message.style.color = "#4cdf66";
+        } else if (user_guess < secret_number) {
+            message.innerText = "📉 Too low! Try a higher number.";
+            message.style.color = "#ff6b6b";
+        } else {
+            message.innerText = "📈 Too high! Try a lower number.";
+            message.style.color = "#ff6b6b";
+        }
+
+        input.value = ""; // Clear input for next guess
+    }
+</script>
+
+</body>
+</html>
